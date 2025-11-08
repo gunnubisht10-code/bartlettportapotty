@@ -1,0 +1,227 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Schema from '../../components/Schema.astro';
+
+const areas = [
+  { name: 'Memphis, TN', slug: 'memphis-tn' },
+  { name: 'Cordova, TN', slug: 'cordova-tn' },
+  { name: 'Collierville, TN', slug: 'collierville-tn' },
+  { name: 'Germantown, TN', slug: 'germantown-tn' },
+  { name: 'Lakeland, TN', slug: 'lakeland-tn' },
+  { name: 'Millington, TN', slug: 'millington-tn' },
+  { name: 'Arlington, TN', slug: 'arlington-tn' },
+  { name: 'Atoka, TN', slug: 'atoka-tn' },
+  { name: 'Eads, TN', slug: 'eads-tn' },
+  { name: 'Olive Branch, MS', slug: 'olive-branch-ms' },
+  { name: 'Southaven, MS', slug: 'southaven-ms' },
+  { name: 'Horn Lake, MS', slug: 'horn-lake-ms' },
+  { name: 'Hernando, MS', slug: 'hernando-ms' },
+  { name: 'Nesbit, MS', slug: 'nesbit-ms' },
+  { name: 'Walls, MS', slug: 'walls-ms' },
+  { name: 'Byhalia, MS', slug: 'byhalia-ms' },
+  { name: 'Rossville, TN', slug: 'rossville-tn' },
+  { name: 'Moscow, TN', slug: 'moscow-tn' },
+  { name: 'Somerville, TN', slug: 'somerville-tn' },
+  { name: 'Oakland, TN', slug: 'oakland-tn' },
+  { name: 'Tipton County, TN', slug: 'tipton-county-tn' },
+  { name: 'Fayette County, TN', slug: 'fayette-county-tn' },
+  { name: 'Shelby County, TN', slug: 'shelby-county-tn' },
+  { name: 'DeSoto County, MS', slug: 'desoto-county-ms' },
+  { name: 'Marshall County, MS', slug: 'marshall-county-ms' },
+  { name: 'Piperton, TN', slug: 'piperton-tn' },
+  { name: 'Williston, TN', slug: 'williston-tn' },
+  { name: 'Brunswick, TN', slug: 'brunswick-tn' },
+  { name: 'Mason, TN', slug: 'mason-tn' },
+  { name: 'Gallaway, TN', slug: 'gallaway-tn' },
+];
+---
+
+<Layout
+  title="Service Areas - Porta Potty Rental Throughout Memphis Area"
+  description="Bryan Rental Works serves Bartlett, Memphis, and 30+ surrounding cities with porta potty rentals. Fast delivery, 24/7 service. Call (901) 256-6338"
+>
+  <Schema type="webpage" data={{
+    name: "Service Areas",
+    description: "Porta potty rental service areas throughout Memphis and surrounding communities",
+    url: "https://bartlettportapotty.com/service-areas"
+  }} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Porta Potty Rental Service Areas</h1>
+      <p>Serving Bartlett, Memphis, and communities throughout Tennessee and Mississippi</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="intro-content">
+        <h2>Where We Serve</h2>
+        <p>Bryan Rental Works proudly provides professional porta potty rental services throughout Bartlett, Memphis, and the greater metropolitan area. Our strategically-located facility allows us to offer fast delivery and responsive service across Shelby County, DeSoto County, and beyond.</p>
+        <p>Whether you're in the heart of Memphis or a rural community 30 miles away, we deliver the same high-quality portable sanitation solutions and exceptional customer service.</p>
+      </div>
+
+      <img src="https://ik.imagekit.io/e5qb76enw/service%20areas%20backgound%20image.jpeg" alt="Service areas map" loading="lazy" style="border-radius: 0.75rem; max-width: 100%; margin: 2rem auto; display: block;" width="1200" height="600" />
+
+      <h2 class="text-center" style="margin-top: 3rem;">Cities & Communities We Serve</h2>
+      <div class="areas-grid">
+        {areas.map(area => (
+          <a href={`/service-areas/${area.slug}`} class="area-card">
+            <h3>{area.name}</h3>
+            <span class="arrow">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="coverage-info">
+        <h2>Service Area Details</h2>
+        <p>Our primary service area includes:</p>
+        <ul>
+          <li><strong>Shelby County, Tennessee</strong> - Complete coverage including Bartlett, Memphis, Cordova, Germantown, and all unincorporated areas</li>
+          <li><strong>DeSoto County, Mississippi</strong> - Southaven, Olive Branch, Horn Lake, Hernando, and surrounding communities</li>
+          <li><strong>Fayette County, Tennessee</strong> - Collierville, Oakland, Somerville, and rural areas</li>
+          <li><strong>Tipton County, Tennessee</strong> - Millington, Atoka, Mason, and surrounding areas</li>
+          <li><strong>Marshall County, Mississippi</strong> - Byhalia and northern county areas</li>
+        </ul>
+
+        <h3>Extended Service Area</h3>
+        <p>We also serve locations outside our primary coverage area on a case-by-case basis. If your city isn't listed above, please call us at (901) 256-6338 to discuss delivery options. We're often able to accommodate special requests and regional events.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="text-center">Why Choose Local Service?</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Faster Delivery</h3>
+          <p>Being locally-based means shorter travel distances and quicker response times. Same-day delivery is available throughout most of our service area.</p>
+        </div>
+        <div class="card">
+          <h3>Lower Costs</h3>
+          <p>Reduced travel means lower delivery fees for you. We pass our efficiency savings directly to our customers.</p>
+        </div>
+        <div class="card">
+          <h3>Better Service</h3>
+          <p>Local knowledge of roads, regulations, and site conditions ensures smoother deliveries and superior customer support.</p>
+        </div>
+        <div class="card">
+          <h3>Community Connection</h3>
+          <p>We're your neighbors, invested in our communities' success. We support local events, employ local workers, and treat everyone like family.</p>
+        </div>
+        <div class="card">
+          <h3>Responsive Support</h3>
+          <p>Need service or have a concern? We can be on-site quickly to address any issues or make adjustments.</p>
+        </div>
+        <div class="card">
+          <h3>Permit Knowledge</h3>
+          <p>We understand local regulations and permit requirements, helping ensure your rental complies with all applicable rules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container text-center">
+      <h2>Ready to Rent in Your Area?</h2>
+      <p>Contact us today to confirm service availability and get your free quote</p>
+      <div class="cta-buttons">
+        <a href="tel:+19012566338" class="btn btn-primary">Call (901) 256-6338</a>
+        <a href="/contact" class="btn btn-secondary">Request Free Quote</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+  }
+
+  .intro-content {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .area-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .area-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+
+  .area-card h3 {
+    color: var(--primary);
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .arrow {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .coverage-info {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    padding: 2rem;
+    background: var(--bg-gray);
+    border-radius: 0.75rem;
+  }
+
+  .coverage-info ul {
+    margin: 1rem 0 1rem 2rem;
+  }
+
+  .coverage-info li {
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-section {
+    background: var(--bg-gray);
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+</style>

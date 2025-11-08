@@ -1,0 +1,250 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Schema from '../components/Schema.astro';
+
+const breadcrumb = [
+  { name: 'Home', url: 'https://bartlettportapotty.com' },
+  { name: 'About Us', url: 'https://bartlettportapotty.com/about' }
+];
+---
+
+<Layout
+  title="About Us - Bryan Rental Works | Bartlett Porta Potty Rentals"
+  description="Learn about Bryan Rental Works, Bartlett's trusted porta potty rental company. Family-owned business providing reliable portable sanitation services since day one."
+>
+  <Schema type="breadcrumb" data={breadcrumb} />
+  <Schema type="webpage" data={{
+    name: "About Bryan Rental Works",
+    description: "Learn about Bryan Rental Works, Bartlett's trusted porta potty rental company",
+    url: "https://bartlettportapotty.com/about"
+  }} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>About Bryan Rental Works</h1>
+      <p>Your trusted partner for portable sanitation solutions in Bartlett and surrounding areas</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <h2>Who We Are</h2>
+          <p>Bryan Rental Works is a locally-owned and operated porta potty rental company serving Bartlett, Tennessee, and the greater Memphis metropolitan area. We're more than just a sanitation service provider—we're your neighbors, committed to keeping our community clean, healthy, and comfortable.</p>
+          <p>Founded with a simple mission to provide reliable, affordable portable restroom solutions, we've grown into Bartlett's most trusted name in temporary sanitation. Our success is built on three core principles: exceptional service, spotless equipment, and genuine respect for our customers.</p>
+
+          <h3>Our Story</h3>
+          <p>What started as a small operation with a handful of units has evolved into a full-service portable sanitation company with an extensive fleet and a team of dedicated professionals. We've had the privilege of serving thousands of construction sites, events, and special occasions throughout Shelby County and beyond.</p>
+          <p>Every day, we work hard to maintain the trust our community has placed in us. Whether it's a small residential project or a large-scale commercial development, we approach every rental with the same commitment to excellence.</p>
+        </div>
+        <div class="about-image">
+          <img src="https://ik.imagekit.io/e5qb76enw/porta%20potties%20about%20us%20backgound%20image.jpg" alt="Bryan Rental Works team" width="600" height="800" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="text-center">Our Values</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Reliability</h3>
+          <p>When we commit to a delivery time, we honor it. Our customers depend on us, and we take that responsibility seriously. You can count on us to be there when you need us.</p>
+        </div>
+        <div class="card">
+          <h3>Cleanliness</h3>
+          <p>We maintain the highest sanitation standards in the industry. Every unit is thoroughly cleaned and sanitized before delivery and serviced regularly throughout your rental period.</p>
+        </div>
+        <div class="card">
+          <h3>Integrity</h3>
+          <p>Honest pricing, transparent communication, and ethical business practices define how we operate. No hidden fees, no surprises—just straightforward, dependable service.</p>
+        </div>
+        <div class="card">
+          <h3>Customer Focus</h3>
+          <p>Your satisfaction is our success. We listen to your needs, provide expert recommendations, and go the extra mile to ensure your rental experience exceeds expectations.</p>
+        </div>
+        <div class="card">
+          <h3>Community Pride</h3>
+          <p>As Bartlett residents ourselves, we're invested in our community's wellbeing. We support local events, employ local workers, and treat every customer like family.</p>
+        </div>
+        <div class="card">
+          <h3>Environmental Responsibility</h3>
+          <p>We're committed to eco-friendly practices, from proper waste disposal to maintaining fuel-efficient vehicles. Protecting our environment is part of serving our community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What Sets Us Apart</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <h3>24/7 Availability</h3>
+          <p>Emergencies don't follow schedules, and neither do we. Our team is available around the clock to handle urgent requests, answer questions, and dispatch service when needed.</p>
+        </div>
+        <div class="feature">
+          <h3>Modern Fleet</h3>
+          <p>We continuously invest in our equipment, maintaining a diverse fleet of well-maintained units from standard porta potties to luxury restroom trailers. Every unit meets or exceeds industry standards.</p>
+        </div>
+        <div class="feature">
+          <h3>Experienced Team</h3>
+          <p>Our staff brings years of industry experience and genuine commitment to customer satisfaction. We understand portable sanitation inside and out, and we apply that expertise to every rental.</p>
+        </div>
+        <div class="feature">
+          <h3>Flexible Service</h3>
+          <p>From daily event rentals to multi-year construction contracts, we accommodate projects of all sizes and durations. Custom service schedules ensure your specific needs are met.</p>
+        </div>
+        <div class="feature">
+          <h3>Competitive Pricing</h3>
+          <p>Quality service doesn't have to break the bank. We offer fair, transparent pricing with no hidden fees. Volume discounts and flexible payment terms make us accessible to all budgets.</p>
+        </div>
+        <div class="feature">
+          <h3>Local Knowledge</h3>
+          <p>Understanding Bartlett's regulations, terrain, and community needs allows us to provide superior service. We navigate permits, site access, and logistics with ease.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="text-center">Industries We Serve</h2>
+      <p class="text-center" style="max-width: 800px; margin: 0 auto 2rem;">Our portable sanitation solutions support a wide range of industries and applications throughout Bartlett and surrounding communities.</p>
+
+      <div class="grid grid-2">
+        <div class="industry-card">
+          <h3>Construction & Development</h3>
+          <p>From residential remodels to commercial developments, we provide compliant, convenient restroom facilities for construction crews. Long-term rentals with flexible contracts and regular service keep your job sites running smoothly.</p>
+        </div>
+        <div class="industry-card">
+          <h3>Special Events</h3>
+          <p>Weddings, festivals, concerts, fairs, and outdoor gatherings of all sizes trust us for clean, reliable restroom facilities. We offer everything from basic units to luxury trailers that complement upscale events.</p>
+        </div>
+        <div class="industry-card">
+          <h3>Parks & Recreation</h3>
+          <p>Municipal parks, sports complexes, trails, and recreational areas benefit from our permanent and seasonal installations. We help communities maintain essential sanitation infrastructure.</p>
+        </div>
+        <div class="industry-card">
+          <h3>Film & Production</h3>
+          <p>Location shoots require comfortable facilities for cast and crew. We provide portable restrooms and luxury trailers that keep productions running smoothly throughout long shooting days.</p>
+        </div>
+        <div class="industry-card">
+          <h3>Emergency Services</h3>
+          <p>When disasters strike or traditional facilities fail, we respond quickly with portable sanitation solutions. Our rapid deployment capabilities support emergency response and recovery efforts.</p>
+        </div>
+        <div class="industry-card">
+          <h3>Industrial & Manufacturing</h3>
+          <p>Warehouses, plants, and industrial facilities with inadequate restroom capacity rely on our portable solutions for employee comfort and OSHA compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container text-center">
+      <h2>Our Commitment to You</h2>
+      <div style="max-width: 900px; margin: 0 auto;">
+        <p style="font-size: 1.125rem; margin-bottom: 1.5rem;">At Bryan Rental Works, we understand that porta potties might not be glamorous, but they're essential. We take pride in providing a service that keeps construction sites compliant, events comfortable, and communities functioning.</p>
+        <p style="font-size: 1.125rem; margin-bottom: 1.5rem;">Every unit we deliver represents our commitment to quality. Every service call reflects our dedication to customer satisfaction. Every interaction demonstrates our respect for the trust you place in us.</p>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem;"><strong>Thank you for choosing Bryan Rental Works. We're honored to serve Bartlett and look forward to exceeding your expectations.</strong></p>
+
+        <div class="cta-buttons">
+          <a href="tel:+19012566338" class="btn btn-primary">Call Us: (901) 256-6338</a>
+          <a href="/contact" class="btn btn-secondary">Get Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-content h2 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .about-content h3 {
+    color: var(--primary);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-image img {
+    border-radius: 0.75rem;
+    width: 100%;
+    height: auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .feature {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+  }
+
+  .feature h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .industry-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+  }
+
+  .industry-card h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,180 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Schema from '../../components/Schema.astro';
+
+const services = [
+  { slug: 'portable-toilet-rental', name: 'Portable Toilet Rental', desc: 'Professional portable toilet rental services for any occasion' },
+  { slug: 'porta-john-rental', name: 'Porta John Rental', desc: 'Quality porta john rentals delivered on time' },
+  { slug: 'restroom-trailer-rental', name: 'Restroom Trailer Rental', desc: 'Luxury restroom trailer rentals for upscale events' },
+  { slug: 'construction-site-portable-toilets', name: 'Construction Site Portable Toilets', desc: 'Durable portable toilets for construction sites' },
+  { slug: 'event-porta-potty-rental', name: 'Event Porta Potty Rental', desc: 'Clean, reliable portable toilets for events of all sizes' },
+  { slug: 'luxury-portable-restrooms', name: 'Luxury Portable Restrooms', desc: 'Premium portable restroom solutions' },
+  { slug: 'temporary-restroom-rental', name: 'Temporary Restroom Rental', desc: 'Flexible temporary restroom solutions' },
+  { slug: 'portable-sanitation-services', name: 'Portable Sanitation Services', desc: 'Complete portable sanitation services' },
+  { slug: 'outdoor-event-toilet-rental', name: 'Outdoor Event Toilet Rental', desc: 'Outdoor event portable toilet rentals' },
+  { slug: 'long-term-porta-potty-rental', name: 'Long-term Porta Potty Rental', desc: 'Long-term rental solutions with flexible contracts' },
+  { slug: 'short-term-porta-potty-rental', name: 'Short-term Porta Potty Rental', desc: 'Short-term rental options for any need' },
+  { slug: 'standard-porta-potty', name: 'Standard Porta Potty', desc: 'Economical standard porta potty units' },
+  { slug: 'deluxe-porta-potty', name: 'Deluxe Porta Potty', desc: 'Deluxe porta potties with handwashing stations' },
+  { slug: 'ada-accessible-porta-potty', name: 'ADA Accessible Porta Potty', desc: 'ADA compliant wheelchair accessible units' },
+  { slug: 'handwashing-stations', name: 'Handwashing Stations', desc: 'Portable handwashing station rentals' },
+  { slug: 'vip-portable-restrooms', name: 'VIP Portable Restrooms', desc: 'VIP portable restroom facilities for special guests' },
+  { slug: 'wedding-porta-potty-rental', name: 'Wedding Porta Potty Rental', desc: 'Elegant portable restrooms for weddings' },
+  { slug: 'festival-porta-potty-rental', name: 'Festival Porta Potty Rental', desc: 'High-capacity festival portable toilets' },
+  { slug: 'commercial-porta-potty-rental', name: 'Commercial Porta Potty Rental', desc: 'Commercial grade portable toilet solutions' },
+  { slug: 'residential-porta-potty-rental', name: 'Residential Porta Potty Rental', desc: 'Residential portable toilet solutions' },
+];
+---
+
+<Layout
+  title="Porta Potty Rental Services Bartlett TN | All Types Available"
+  description="Complete porta potty rental services in Bartlett, TN. Standard, deluxe, ADA units, luxury trailers & more. Construction, events, weddings. Call (901) 256-6338"
+>
+  <Schema type="webpage" data={{
+    name: "Porta Potty Rental Services",
+    description: "Complete porta potty rental services in Bartlett, TN",
+    url: "https://bartlettportapotty.com/services"
+  }} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Porta Potty Rental Services in Bartlett, TN</h1>
+      <p>Comprehensive portable sanitation solutions for every need</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="intro-content">
+        <h2>Professional Portable Toilet Rentals</h2>
+        <p>Bryan Rental Works offers a complete range of porta potty rental services throughout Bartlett and surrounding areas. Whether you're managing a construction project, planning an event, or need temporary sanitation facilities, we have the perfect solution.</p>
+        <p>All our services include delivery, professional setup, regular maintenance, and pickup. We pride ourselves on providing clean, well-maintained units and exceptional customer service.</p>
+      </div>
+
+      <div class="services-grid">
+        {services.map(service => (
+          <a href={`/services/${service.slug}`} class="service-card">
+            <h3>{service.name}</h3>
+            <p>{service.desc}</p>
+            <span class="learn-more">Learn More →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="text-center">Why Choose Bryan Rental Works?</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>All Types Available</h3>
+          <p>From basic porta potties to luxury restroom trailers, we have units for every application and budget.</p>
+        </div>
+        <div class="card">
+          <h3>Same-Day Delivery</h3>
+          <p>Need units fast? We offer same-day delivery throughout Bartlett and surrounding areas.</p>
+        </div>
+        <div class="card">
+          <h3>24/7 Service</h3>
+          <p>We're available around the clock for emergencies, quotes, and service requests.</p>
+        </div>
+        <div class="card">
+          <h3>Clean & Sanitized</h3>
+          <p>Every unit is thoroughly cleaned and sanitized before delivery and regularly serviced during your rental.</p>
+        </div>
+        <div class="card">
+          <h3>Competitive Pricing</h3>
+          <p>Transparent pricing with no hidden fees. Volume discounts available for multiple units.</p>
+        </div>
+        <div class="card">
+          <h3>Local Company</h3>
+          <p>Family-owned and operated, serving Bartlett and the Memphis area with pride.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container text-center">
+      <h2>Ready to Rent a Porta Potty?</h2>
+      <p>Contact us today for a free quote on any of our services</p>
+      <div class="cta-buttons">
+        <a href="tel:+19012566338" class="btn btn-primary">Call (901) 256-6338</a>
+        <a href="/contact" class="btn btn-secondary">Request Free Quote</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+  }
+
+  .intro-content {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+
+  .service-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .learn-more {
+    color: var(--primary);
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+
+  .cta-section {
+    background: var(--bg-gray);
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+</style>

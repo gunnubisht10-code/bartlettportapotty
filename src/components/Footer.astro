@@ -1,0 +1,141 @@
+---
+---
+
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Bryan Rental Works</h3>
+          <p>Bartlett's trusted porta potty rental company. Available 24/7 for all your portable sanitation needs.</p>
+          <div class="contact-info">
+            <p><strong>Phone:</strong> <a href="tel:+19012566338">(901) 256-6338</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@bartlettportapotty.com">info@bartlettportapotty.com</a></p>
+            <p><strong>Address:</strong> 7044 Canehill Ln, Bartlett, TN 38135</p>
+            <p><strong>Hours:</strong> 24/7</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services/portable-toilet-rental">Portable Toilet Rental</a></li>
+            <li><a href="/services/porta-john-rental">Porta John Rental</a></li>
+            <li><a href="/services/restroom-trailer-rental">Restroom Trailer Rental</a></li>
+            <li><a href="/services/construction-site-portable-toilets">Construction Site Toilets</a></li>
+            <li><a href="/services/event-porta-potty-rental">Event Porta Potty Rental</a></li>
+            <li><a href="/services">View All Services</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Service Areas</h4>
+          <ul>
+            <li><a href="/service-areas/memphis-tn">Memphis, TN</a></li>
+            <li><a href="/service-areas/cordova-tn">Cordova, TN</a></li>
+            <li><a href="/service-areas/collierville-tn">Collierville, TN</a></li>
+            <li><a href="/service-areas/germantown-tn">Germantown, TN</a></li>
+            <li><a href="/service-areas/lakeland-tn">Lakeland, TN</a></li>
+            <li><a href="/service-areas">View All Areas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/local-guide">Local Guide</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-conditions">Terms & Conditions</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; {new Date().getFullYear()} Bryan Rental Works. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--text);
+    color: white;
+  }
+
+  .footer-main {
+    padding: 3rem 0 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-col h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col h4 {
+    color: white;
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col p {
+    color: #d1d5db;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-info {
+    margin-top: 1rem;
+  }
+
+  .contact-info a {
+    color: var(--accent);
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 0.625rem;
+  }
+
+  .footer-col ul a {
+    color: #d1d5db;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover {
+    color: white;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem 0;
+  }
+
+  .footer-bottom p {
+    text-align: center;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,74 @@
+═══════════════════════════════════════════════════════════
+QUICK FIX CHECKLIST - VERCEL DEPLOYMENT ERROR
+═══════════════════════════════════════════════════════════
+
+ERROR YOU'RE SEEING:
+  ❌ Missing pages directory: src/pages
+  ❌ 0 page(s) built
+  ❌ Output Directory "dist" is empty
+
+ROOT CAUSE:
+  Your GitHub repository is missing the src/ folder with all your pages
+
+═══════════════════════════════════════════════════════════
+✅ WHAT TO DO (3 SIMPLE STEPS)
+═══════════════════════════════════════════════════════════
+
+STEP 1: Get Your Files
+  □ Your files are in Claude Code workspace
+  □ You need to get them to your computer
+  □ Download/export the entire project folder
+
+STEP 2: Upload to GitHub
+  □ Go to: github.com/gunnubisht10-code/bartlettportapotty.com
+  □ Click "Add file" → "Upload files"
+  □ Drag the entire "src" folder (MOST IMPORTANT!)
+  □ Also drag: public/, package.json, astro.config.mjs, vercel.json
+  □ Click "Commit changes"
+
+STEP 3: Verify
+  □ On GitHub, click into your repo
+  □ You MUST see "src" folder
+  □ Click src/ → You MUST see "pages" folder
+  □ Vercel will auto-redeploy once files are uploaded
+
+═══════════════════════════════════════════════════════════
+✅ VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════
+
+Check your GitHub repo has these folders:
+
+  □ src/
+  □ src/components/
+  □ src/layouts/
+  □ src/pages/          ← THIS IS THE KEY ONE!
+  □ src/styles/
+  □ public/
+
+If you see all of these ☝, Vercel will work!
+
+═══════════════════════════════════════════════════════════
+📊 YOUR PROJECT STATUS
+═══════════════════════════════════════════════════════════
+
+✅ Build works locally: YES (64 pages built)
+✅ All files exist: YES (all 64 pages present)
+✅ Configuration correct: YES (vercel.json, astro.config.mjs)
+❌ Files in GitHub: NO ← THIS IS THE PROBLEM
+
+═══════════════════════════════════════════════════════════
+🎯 THE FIX IN ONE SENTENCE
+═══════════════════════════════════════════════════════════
+
+Upload the "src" folder from Claude Code to your GitHub repository.
+
+═══════════════════════════════════════════════════════════
+📚 DETAILED GUIDES AVAILABLE
+═══════════════════════════════════════════════════════════
+
+Read these files for step-by-step instructions:
+  - MANUAL_UPLOAD_GUIDE.md (detailed instructions)
+  - CRITICAL_FIX_NEEDED.md (troubleshooting)
+  - DEPLOYMENT_CHECKLIST.md (full deployment guide)
+
+═══════════════════════════════════════════════════════════

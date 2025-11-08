@@ -1,0 +1,108 @@
+---
+interface Props {
+  type: 'local' | 'website' | 'breadcrumb' | 'faq' | 'service' | 'webpage';
+  data?: any;
+}
+
+const { type, data } = Astro.props;
+
+let schema: any = {};
+
+if (type === 'local') {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://bartlettportapotty.com/#local",
+    "name": "Bryan Rental Works",
+    "alternateName": "Bartlett Porta Potty Rentals",
+    "description": "Professional porta potty and portable toilet rental services in Bartlett, TN and surrounding areas. Available 24/7 for construction sites, events, and more.",
+    "url": "https://bartlettportapotty.com",
+    "telephone": "+19012566338",
+    "email": "info@bartlettportapotty.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "7044 Canehill Ln",
+      "addressLocality": "Bartlett",
+      "addressRegion": "TN",
+      "postalCode": "38135",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "35.2045",
+      "longitude": "-89.8740"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "priceRange": "$$",
+    "image": "https://bartlettportapotty.com/og-image.jpg",
+    "sameAs": [],
+    ...data
+  };
+} else if (type === 'website') {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://bartlettportapotty.com/#website",
+    "url": "https://bartlettportapotty.com",
+    "name": "Bryan Rental Works - Bartlett Porta Potty Rentals",
+    "description": "Professional porta potty rental services in Bartlett, TN",
+    "publisher": {
+      "@id": "https://bartlettportapotty.com/#local"
+    }
+  };
+} else if (type === 'breadcrumb' && data) {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": data.map((item: any, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": item.name,
+      "item": item.url
+    }))
+  };
+} else if (type === 'faq' && data) {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": data.map((item: any) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
+  };
+} else if (type === 'service' && data) {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": data.name,
+    "provider": {
+      "@id": "https://bartlettportapotty.com/#local"
+    },
+    "areaServed": {
+      "@type": "State",
+      "name": "Tennessee"
+    },
+    "description": data.description,
+    ...data.extra
+  };
+} else if (type === 'webpage' && data) {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": data.name,
+    "description": data.description,
+    "url": data.url
+  };
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

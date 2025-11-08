@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Privacy Policy - Bryan Rental Works"
+  description="Privacy policy for Bryan Rental Works porta potty rental services"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Privacy Policy</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-content">
+      <p><strong>Last Updated:</strong> {new Date().toLocaleDateString()}</p>
+
+      <h2>Introduction</h2>
+      <p>Bryan Rental Works ("we," "our," or "us") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website or services.</p>
+
+      <h2>Information We Collect</h2>
+      <p>We may collect the following types of information:</p>
+      <ul>
+        <li><strong>Personal Information:</strong> Name, email address, phone number, and delivery address when you request quotes or services</li>
+        <li><strong>Usage Data:</strong> Information about how you interact with our website, including IP address, browser type, and pages visited</li>
+        <li><strong>Communication Data:</strong> Records of your communications with us, including emails and phone calls</li>
+      </ul>
+
+      <h2>How We Use Your Information</h2>
+      <p>We use collected information to:</p>
+      <ul>
+        <li>Provide and deliver our porta potty rental services</li>
+        <li>Process your requests and respond to inquiries</li>
+        <li>Send service updates and important notifications</li>
+        <li>Improve our website and services</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+
+      <h2>Information Sharing</h2>
+      <p>We do not sell, trade, or rent your personal information to third parties. We may share information only in the following circumstances:</p>
+      <ul>
+        <li>With service providers who assist in our operations (subject to confidentiality agreements)</li>
+        <li>When required by law or to protect our rights</li>
+        <li>With your explicit consent</li>
+      </ul>
+
+      <h2>Data Security</h2>
+      <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or destruction. However, no method of transmission over the internet is 100% secure.</p>
+
+      <h2>Your Rights</h2>
+      <p>You have the right to:</p>
+      <ul>
+        <li>Access and update your personal information</li>
+        <li>Request deletion of your data</li>
+        <li>Opt-out of marketing communications</li>
+        <li>Request a copy of your data</li>
+      </ul>
+
+      <h2>Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, please contact us:</p>
+      <p>
+        <strong>Bryan Rental Works</strong><br>
+        7044 Canehill Ln, Bartlett, TN 38135<br>
+        Phone: (901) 256-6338<br>
+        Email: info@bartlettportapotty.com
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+  .page-hero h1 {
+    color: white;
+  }
+  .legal-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .legal-content h2 {
+    color: var(--primary);
+    margin-top: 2rem;
+  }
+  .legal-content ul {
+    margin: 1rem 0 1rem 2rem;
+  }
+  .legal-content li {
+    margin-bottom: 0.5rem;
+  }
+</style>

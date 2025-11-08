@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Terms & Conditions - Bryan Rental Works"
+  description="Terms and conditions for Bryan Rental Works porta potty rental services"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Terms & Conditions</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-content">
+      <p><strong>Last Updated:</strong> {new Date().toLocaleDateString()}</p>
+
+      <h2>Agreement to Terms</h2>
+      <p>By accessing our website or using our services, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, please do not use our services.</p>
+
+      <h2>Services</h2>
+      <p>Bryan Rental Works provides portable toilet rental services including delivery, setup, maintenance, and pickup. Specific service details will be outlined in your rental agreement.</p>
+
+      <h2>Rental Terms</h2>
+      <ul>
+        <li><strong>Reservations:</strong> All rentals require advance booking and confirmation</li>
+        <li><strong>Payment:</strong> Payment terms will be specified in your rental agreement</li>
+        <li><strong>Delivery:</strong> Delivery times are estimates and subject to weather and traffic conditions</li>
+        <li><strong>Access:</strong> Customer must provide clear access to delivery and pickup locations</li>
+        <li><strong>Duration:</strong> Rental periods begin on delivery date and end on scheduled pickup date</li>
+      </ul>
+
+      <h2>Customer Responsibilities</h2>
+      <ul>
+        <li>Provide accurate delivery location and contact information</li>
+        <li>Ensure adequate space and access for unit placement</li>
+        <li>Obtain necessary permits if required</li>
+        <li>Use units only for intended purposes</li>
+        <li>Notify us immediately of any damage or issues</li>
+        <li>Ensure units are accessible for scheduled service</li>
+      </ul>
+
+      <h2>Prohibited Uses</h2>
+      <p>Units must not be:</p>
+      <ul>
+        <li>Moved from original placement location</li>
+        <li>Used for purposes other than sanitation</li>
+        <li>Damaged or vandalized</li>
+        <li>Overfilled beyond capacity</li>
+      </ul>
+
+      <h2>Cancellations and Refunds</h2>
+      <p>Cancellation policies will be outlined in your rental agreement. Generally, cancellations made with adequate notice may receive full or partial refunds.</p>
+
+      <h2>Liability</h2>
+      <p>Bryan Rental Works is not liable for:</p>
+      <ul>
+        <li>Damage to property during delivery or pickup caused by inadequate access or ground conditions</li>
+        <li>Injuries resulting from misuse of equipment</li>
+        <li>Service delays due to weather, traffic, or circumstances beyond our control</li>
+      </ul>
+
+      <h2>Indemnification</h2>
+      <p>Customer agrees to indemnify Bryan Rental Works against claims arising from customer's use of services or violation of these terms.</p>
+
+      <h2>Changes to Terms</h2>
+      <p>We reserve the right to modify these terms at any time. Continued use of our services constitutes acceptance of updated terms.</p>
+
+      <h2>Contact Us</h2>
+      <p>
+        <strong>Bryan Rental Works</strong><br>
+        7044 Canehill Ln, Bartlett, TN 38135<br>
+        Phone: (901) 256-6338<br>
+        Email: info@bartlettportapotty.com
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+  .page-hero h1 {
+    color: white;
+  }
+  .legal-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .legal-content h2 {
+    color: var(--primary);
+    margin-top: 2rem;
+  }
+  .legal-content ul {
+    margin: 1rem 0 1rem 2rem;
+  }
+  .legal-content li {
+    margin-bottom: 0.5rem;
+  }
+</style>

@@ -1,0 +1,81 @@
+╔══════════════════════════════════════════════════════════════╗
+║  CRITICAL: FILES TO UPLOAD TO GITHUB                         ║
+╔══════════════════════════════════════════════════════════════╗
+
+Your GitHub repo is MISSING these folders/files.
+You need to manually upload them.
+
+═══════════════════════════════════════════════════════════════
+📁 FOLDERS TO UPLOAD (DRAG ENTIRE FOLDERS)
+═══════════════════════════════════════════════════════════════
+
+1. src/
+   └── This contains EVERYTHING
+   └── You MUST upload the entire "src" folder
+   └── Inside it has: components/, layouts/, pages/, styles/
+
+2. public/
+   └── Contains favicon.svg and robots.txt
+
+═══════════════════════════════════════════════════════════════
+📄 FILES TO UPLOAD (IN ROOT DIRECTORY)
+═══════════════════════════════════════════════════════════════
+
+1. package.json
+2. package-lock.json
+3. astro.config.mjs
+4. tsconfig.json
+5. vercel.json
+6. .gitignore
+7. .vercelignore
+8. README.md
+
+═══════════════════════════════════════════════════════════════
+🎯 HOW TO UPLOAD TO GITHUB
+═══════════════════════════════════════════════════════════════
+
+METHOD 1: GitHub Web Interface (Easiest)
+-----------------------------------------
+1. Go to: https://github.com/gunnubisht10-code/bartlettportapotty.com
+
+2. Click: "Add file" → "Upload files"
+
+3. Drag ALL folders and files from your computer
+
+4. Click "Commit changes"
+
+METHOD 2: Git Command Line
+-----------------------------------------
+cd /your/project/folder
+git add .
+git commit -m "Add all source files for Vercel"
+git push origin main
+
+═══════════════════════════════════════════════════════════════
+✅ VERIFICATION
+═══════════════════════════════════════════════════════════════
+
+After uploading, your GitHub repo MUST show:
+
+bartlettportapotty.com/
+├── src/                    ← MUST SEE THIS
+│   ├── components/
+│   ├── layouts/
+│   ├── pages/             ← MUST SEE THIS INSIDE src/
+│   └── styles/
+├── public/
+├── package.json
+├── astro.config.mjs
+└── vercel.json
+
+If you see "src/pages/" in GitHub, Vercel will work!
+
+═══════════════════════════════════════════════════════════════
+
+🚀 Once uploaded, Vercel will automatically:
+   1. Detect the new files
+   2. Run the build
+   3. Build all 64 pages successfully
+   4. Deploy your website
+
+═══════════════════════════════════════════════════════════════

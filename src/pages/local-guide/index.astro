@@ -1,0 +1,154 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Bartlett TN Local Guide - Attractions & Things To Do"
+  description="Discover the best attractions and things to do in Bartlett, TN. Local guide to parks, shopping, entertainment, and family activities."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Bartlett, TN Local Guide</h1>
+      <p>Discover the best attractions and things to do in Bartlett</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="intro">
+        <h2>Welcome to Bartlett, Tennessee</h2>
+        <p>Bartlett is a vibrant community in Shelby County, offering residents and visitors a perfect blend of suburban comfort and urban convenience. With excellent schools, beautiful parks, premier shopping destinations, and family-friendly attractions, Bartlett has something for everyone.</p>
+        <p>Explore our local guide to discover the best places to visit, things to do, and hidden gems throughout Bartlett and surrounding areas.</p>
+      </div>
+
+      <h2 class="text-center" style="margin: 3rem 0 2rem;">Featured Attractions</h2>
+      <div class="attractions-grid">
+        <a href="/local-guide/wolfchase-galleria" class="attraction-card">
+          <h3>Wolfchase Galleria</h3>
+          <p>Premier shopping destination with over 100 stores, dining options, and entertainment venues. Tennessee's largest enclosed mall.</p>
+          <span class="read-more">Learn More →</span>
+        </a>
+
+        <a href="/local-guide/davies-manor-plantation" class="attraction-card">
+          <h3>Davies Manor Plantation</h3>
+          <p>Historic log home built in 1807, offering tours and glimpses into 19th-century life in Tennessee.</p>
+          <span class="read-more">Learn More →</span>
+        </a>
+
+        <a href="/local-guide/bartlett-recreation-center" class="attraction-card">
+          <h3>Bartlett Recreation Center</h3>
+          <p>Modern facility featuring indoor and outdoor pools, fitness center, gymnasium, and activity programs for all ages.</p>
+          <span class="read-more">Learn More →</span>
+        </a>
+
+        <a href="/local-guide/wj-freeman-park" class="attraction-card">
+          <h3>W.J. Freeman Park</h3>
+          <p>65-acre park with sports fields, playgrounds, walking trails, and picnic areas. Perfect for family outings.</p>
+          <span class="read-more">Learn More →</span>
+        </a>
+
+        <a href="/local-guide/bartlett-performing-arts-center" class="attraction-card">
+          <h3>Bartlett Performing Arts Center</h3>
+          <p>State-of-the-art venue hosting concerts, theater productions, comedy shows, and community events throughout the year.</p>
+          <span class="read-more">Learn More →</span>
+        </a>
+      </div>
+
+      <div class="categories">
+        <h2>Explore by Category</h2>
+        <div class="grid grid-3">
+          <div class="category-card">
+            <h3>Shopping & Dining</h3>
+            <p>From Wolfchase Galleria to local boutiques, discover great shopping and diverse dining options throughout Bartlett.</p>
+          </div>
+          <div class="category-card">
+            <h3>Parks & Recreation</h3>
+            <p>Beautiful parks, trails, and recreational facilities provide endless opportunities for outdoor fun and fitness.</p>
+          </div>
+          <div class="category-card">
+            <h3>Entertainment</h3>
+            <p>Movie theaters, performing arts, and family entertainment venues keep Bartlett residents entertained year-round.</p>
+          </div>
+          <div class="category-card">
+            <h3>History & Culture</h3>
+            <p>Explore Bartlett's rich history through historic sites, museums, and cultural attractions.</p>
+          </div>
+          <div class="category-card">
+            <h3>Family Activities</h3>
+            <p>Kid-friendly attractions, playgrounds, splash pads, and family events make Bartlett perfect for families.</p>
+          </div>
+          <div class="category-card">
+            <h3>Sports & Fitness</h3>
+            <p>Sports complexes, fitness centers, and athletic facilities support active lifestyles throughout the community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+  }
+  .page-hero h1 {
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+  }
+  .intro {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+  .attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .attraction-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .attraction-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+  .attraction-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+  .read-more {
+    color: var(--primary);
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+  .categories {
+    margin-top: 4rem;
+  }
+  .category-card {
+    background: var(--bg-gray);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--primary);
+  }
+  .category-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+</style>

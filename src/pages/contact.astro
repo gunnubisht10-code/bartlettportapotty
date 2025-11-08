@@ -1,0 +1,335 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Schema from '../components/Schema.astro';
+---
+
+<Layout
+  title="Contact Us - Bryan Rental Works | Get Your Free Quote Today"
+  description="Contact Bryan Rental Works for porta potty rentals in Bartlett, TN. Call (901) 256-6338 or request a free quote online. Available 24/7 for all your portable sanitation needs."
+>
+  <Schema type="webpage" data={{
+    name: "Contact Bryan Rental Works",
+    description: "Contact Bryan Rental Works for porta potty rentals in Bartlett, TN",
+    url: "https://bartlettportapotty.com/contact"
+  }} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Get your free quote today - We're here to help 24/7</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Get In Touch</h2>
+          <p>Have questions about our porta potty rentals? Need a quote for your project or event? We're here to help! Reach out by phone, email, or use our convenient online form.</p>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <h3>Call Us</h3>
+              <p><a href="tel:+19012566338" class="contact-link">(901) 256-6338</a></p>
+              <p class="small">Available 24/7 for emergencies and quotes</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Email Us</h3>
+              <p><a href="mailto:info@bartlettportapotty.com" class="contact-link">info@bartlettportapotty.com</a></p>
+              <p class="small">We respond to all emails within 24 hours</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Visit Us</h3>
+              <p>7044 Canehill Ln<br />Bartlett, TN 38135</p>
+              <p class="small">By appointment only</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Hours</h3>
+              <p><strong>24/7 Emergency Service</strong></p>
+              <p class="small">Office: Monday-Friday, 8am-6pm<br />Saturday 9am-5pm</p>
+            </div>
+          </div>
+
+          <div class="why-contact">
+            <h3>Why Contact Us?</h3>
+            <ul>
+              <li>Free, no-obligation quotes</li>
+              <li>Expert advice on unit selection</li>
+              <li>Same-day delivery available</li>
+              <li>Flexible rental terms</li>
+              <li>Volume discounts for multiple units</li>
+              <li>Custom service schedules</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h2>Request a Free Quote</h2>
+          <form class="contact-form" action="https://formspree.io/f/xanygjzq" method="POST">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed *</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service...</option>
+                <option value="Standard Porta Potty">Standard Porta Potty</option>
+                <option value="Deluxe Porta Potty">Deluxe Porta Potty</option>
+                <option value="ADA Accessible">ADA Accessible Unit</option>
+                <option value="Restroom Trailer">Luxury Restroom Trailer</option>
+                <option value="Construction Site">Construction Site Package</option>
+                <option value="Event Rental">Event Rental</option>
+                <option value="Not Sure">Not Sure - Need Advice</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="units">Number of Units</label>
+                <input type="number" id="units" name="units" min="1" value="1" />
+              </div>
+
+              <div class="form-group">
+                <label for="date">Start Date</label>
+                <input type="date" id="date" name="date" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="location">Delivery Location *</label>
+              <input type="text" id="location" name="location" placeholder="City, State or Full Address" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Additional Details</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us about your project or event..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Get Free Quote</button>
+            <p class="form-note">By submitting this form, you agree to be contacted regarding your request.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="text-center">Find Us on the Map</h2>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3260.123!2d-89.874!3d35.2045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDEyJzE2LjIiTiA4OcKwNTInMjYuNCJX!5e0!3m2!1sen!2sus!4v1234567890"
+          width="100%"
+          height="450"
+          style="border:0; border-radius: 0.75rem;"
+          allowfullscreen=""
+          loading="lazy"
+          title="Bryan Rental Works location map"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq">
+          <h3>How quickly can you deliver?</h3>
+          <p>We offer same-day delivery for orders placed before noon, subject to availability. For guaranteed delivery, we recommend booking 24-48 hours in advance.</p>
+        </div>
+        <div class="faq">
+          <h3>Do you offer weekend delivery?</h3>
+          <p>Yes! We provide delivery and pickup services seven days a week, including weekends and most holidays.</p>
+        </div>
+        <div class="faq">
+          <h3>What areas do you serve?</h3>
+          <p>We serve Bartlett, Memphis, and all surrounding communities in Shelby County, DeSoto County, and throughout the greater Memphis area.</p>
+        </div>
+        <div class="faq">
+          <h3>Do you require a deposit?</h3>
+          <p>For most rentals, we require a deposit to secure your reservation. The deposit amount varies based on rental duration and number of units. We accept all major payment methods.</p>
+        </div>
+        <div class="faq">
+          <h3>Can I change my rental period?</h3>
+          <p>Absolutely! We offer flexible rental terms. If you need to extend or shorten your rental, just give us a call and we'll adjust accordingly.</p>
+        </div>
+        <div class="faq">
+          <h3>What if I have an emergency need?</h3>
+          <p>Call us immediately at (901) 256-6338. We're available 24/7 and can typically accommodate emergency requests within a few hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .info-cards {
+    display: grid;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .info-card {
+    background: var(--bg-gray);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--primary);
+  }
+
+  .info-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .contact-link {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--primary);
+  }
+
+  .small {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+  }
+
+  .why-contact ul {
+    margin-left: 1.5rem;
+  }
+
+  .why-contact li {
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-form-wrapper {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+
+  .contact-form-wrapper h2 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+  }
+
+  .form-note {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .map-container {
+    margin-top: 2rem;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .faq {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .faq h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,811 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Schema from '../components/Schema.astro';
+
+const faqs = [
+  {
+    question: "How much does it cost to rent a porta potty in Bartlett, TN?",
+    answer: "Porta potty rental prices in Bartlett typically range from $100-$300 per unit per month, depending on the type and rental duration. Standard units start around $100-$150, while deluxe and ADA-accessible units cost $150-$250. Luxury restroom trailers range from $500-$1,500 per day. Contact us at (901) 256-6338 for accurate pricing based on your specific needs."
+  },
+  {
+    question: "Do you offer same-day porta potty delivery in Bartlett?",
+    answer: "Yes! We offer same-day porta potty delivery throughout Bartlett and surrounding areas, subject to availability. Call us before noon at (901) 256-6338 for same-day service. We're available 24/7 for emergency rentals."
+  },
+  {
+    question: "What types of porta potties are available?",
+    answer: "We offer Standard Porta Potties for basic needs, Deluxe Porta Potties with handwashing stations, ADA-Accessible units for compliance, Luxury Restroom Trailers for upscale events, and Construction Site Toilets built for job site durability."
+  },
+  {
+    question: "How often are porta potties serviced?",
+    answer: "Standard service includes weekly cleaning, waste removal, and restocking of supplies. For high-traffic events or construction sites, we offer twice-weekly or custom service schedules. All units are thoroughly cleaned and sanitized during each service."
+  },
+  {
+    question: "What areas do you serve around Bartlett?",
+    answer: "We serve Bartlett and all surrounding areas including Memphis, Cordova, Collierville, Germantown, Lakeland, Millington, Arlington, and throughout Shelby County, TN."
+  },
+  {
+    question: "Can I rent porta potties for a construction site long-term?",
+    answer: "Absolutely! We specialize in long-term construction site rentals with flexible contracts. We provide durable units, regular servicing, and can scale up or down as your project needs change."
+  },
+  {
+    question: "Are your porta potties ADA compliant?",
+    answer: "Yes, we offer ADA-compliant portable toilets that meet all accessibility requirements. These units feature wheelchair access, spacious interiors, grab bars, and accessible sinks."
+  },
+  {
+    question: "What's included in a porta potty rental?",
+    answer: "All rentals include delivery, setup, regular servicing (waste removal, cleaning, restocking), toilet paper, hand sanitizer, and pickup. Handwashing stations and additional supplies are available upon request."
+  }
+];
+
+const servicesList = [
+  { name: 'Portable Toilet Rental', url: '/services/portable-toilet-rental' },
+  { name: 'Porta John Rental', url: '/services/porta-john-rental' },
+  { name: 'Restroom Trailer Rental', url: '/services/restroom-trailer-rental' },
+  { name: 'Construction Site Portable Toilets', url: '/services/construction-site-portable-toilets' },
+  { name: 'Event Porta Potty Rental', url: '/services/event-porta-potty-rental' },
+  { name: 'Luxury Portable Restrooms', url: '/services/luxury-portable-restrooms' },
+  { name: 'Temporary Restroom Rental', url: '/services/temporary-restroom-rental' },
+  { name: 'Portable Sanitation Services', url: '/services/portable-sanitation-services' },
+  { name: 'Outdoor Event Toilet Rental', url: '/services/outdoor-event-toilet-rental' },
+  { name: 'Long-term Porta Potty Rental', url: '/services/long-term-porta-potty-rental' },
+  { name: 'Short-term Porta Potty Rental', url: '/services/short-term-porta-potty-rental' },
+];
+
+const serviceAreas = [
+  { name: 'Memphis, TN', slug: 'memphis-tn' },
+  { name: 'Cordova, TN', slug: 'cordova-tn' },
+  { name: 'Collierville, TN', slug: 'collierville-tn' },
+  { name: 'Germantown, TN', slug: 'germantown-tn' },
+  { name: 'Lakeland, TN', slug: 'lakeland-tn' },
+  { name: 'Millington, TN', slug: 'millington-tn' },
+  { name: 'Arlington, TN', slug: 'arlington-tn' },
+  { name: 'Atoka, TN', slug: 'atoka-tn' },
+  { name: 'Eads, TN', slug: 'eads-tn' },
+  { name: 'Olive Branch, MS', slug: 'olive-branch-ms' },
+  { name: 'Southaven, MS', slug: 'southaven-ms' },
+  { name: 'Horn Lake, MS', slug: 'horn-lake-ms' },
+  { name: 'Hernando, MS', slug: 'hernando-ms' },
+  { name: 'Nesbit, MS', slug: 'nesbit-ms' },
+  { name: 'Walls, MS', slug: 'walls-ms' },
+  { name: 'Byhalia, MS', slug: 'byhalia-ms' },
+  { name: 'Rossville, TN', slug: 'rossville-tn' },
+  { name: 'Moscow, TN', slug: 'moscow-tn' },
+  { name: 'Somerville, TN', slug: 'somerville-tn' },
+  { name: 'Oakland, TN', slug: 'oakland-tn' },
+  { name: 'Tipton County, TN', slug: 'tipton-county-tn' },
+  { name: 'Fayette County, TN', slug: 'fayette-county-tn' },
+  { name: 'Shelby County, TN', slug: 'shelby-county-tn' },
+  { name: 'DeSoto County, MS', slug: 'desoto-county-ms' },
+  { name: 'Marshall County, MS', slug: 'marshall-county-ms' },
+  { name: 'Piperton, TN', slug: 'piperton-tn' },
+  { name: 'Williston, TN', slug: 'williston-tn' },
+  { name: 'Brunswick, TN', slug: 'brunswick-tn' },
+  { name: 'Mason, TN', slug: 'mason-tn' },
+  { name: 'Gallaway, TN', slug: 'gallaway-tn' },
+];
+---
+
+<Layout
+  title="Porta Potty Rental Bartlett, TN | Portable Toilet Rentals"
+  description="Professional porta potty rental in Bartlett, TN. Same-day delivery, 24/7 service. Standard, deluxe, ADA units & luxury trailers. Construction sites, events & more. Call (901) 256-6338"
+>
+  <Schema type="local" data={{
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Porta Potty Rental Services",
+      "itemListElement": servicesList.map(service => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": service.name,
+          "url": `https://bartlettportapotty.com${service.url}`
+        }
+      }))
+    },
+    "areaServed": serviceAreas.map(area => ({
+      "@type": "City",
+      "name": area.name,
+      "url": `https://bartlettportapotty.com/service-areas/${area.slug}`
+    }))
+  }} />
+  <Schema type="website" />
+  <Schema type="faq" data={faqs} />
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Porta Potty Rental Bartlett, TN | Portable Toilet Rentals</h1>
+        <p class="hero-subtitle">Professional portable sanitation solutions for construction sites, special events, and outdoor gatherings. Same-day delivery available throughout Bartlett and surrounding areas.</p>
+        <div class="trust-badges">
+          <span>✓ 24/7 Availability</span>
+          <span>✓ Same-Day Delivery</span>
+          <span>✓ Clean & Sanitized</span>
+          <span>✓ All Types Available</span>
+        </div>
+        <div class="hero-cta">
+          <a href="tel:+19012566338" class="btn btn-primary">Call (901) 256-6338</a>
+          <a href="/contact" class="btn btn-secondary">Get Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container text-center">
+      <h2>Need a porta potty in Bartlett, TN today?</h2>
+      <p>We provide fast, reliable portable toilet rentals with same-day delivery available. Our team is standing by 24/7 to handle your sanitation needs.</p>
+      <a href="tel:+19012566338" class="btn btn-primary">Call Now: (901) 256-6338</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Porta Potty Rental Services in Bartlett, Tennessee</h2>
+      <p>Bryan Rental Works is Bartlett's premier provider of portable toilet rentals, serving residential, commercial, and industrial clients throughout Shelby County and beyond. Whether you're managing a construction project, planning a wedding, organizing a community festival, or hosting any outdoor event, we deliver clean, well-maintained porta potties exactly when and where you need them.</p>
+      <p>Our comprehensive porta potty rental services include delivery, setup, regular maintenance, waste removal, restocking of supplies, and prompt pickup. We maintain a diverse fleet of portable toilets ranging from economical standard units perfect for job sites to luxurious restroom trailers that rival indoor facilities. Every unit undergoes rigorous cleaning and sanitation between rentals to ensure the highest standards of hygiene and customer satisfaction.</p>
+
+      <div class="grid grid-3" style="margin-top: 2rem;">
+        {servicesList.map(service => (
+          <a href={service.url} class="card service-card">
+            <h3>{service.name}</h3>
+            <p>Professional {service.name.toLowerCase()} services for all your needs.</p>
+            <span class="card-link">Learn More →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container text-center">
+      <h2>Same-Day Porta Potty Delivery in Bartlett, TN!</h2>
+      <p>Emergency rental? Last-minute event? No problem! We offer same-day portable toilet delivery throughout Bartlett and surrounding communities. Our locally-based team ensures rapid response times and reliable service you can count on.</p>
+      <div style="margin-top: 2rem;">
+        <img src="https://ik.imagekit.io/e5qb76enw/quick-delivery-porta-potty-rental.jpg" alt="Quick delivery porta potty service in Bartlett TN" loading="lazy" style="border-radius: 0.75rem; margin: 0 auto; max-width: 800px; width: 100%;" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Affordable Porta Potty Rental</h2>
+      <p>We believe quality portable sanitation should be accessible to everyone. That's why we offer competitive pricing on all our porta potty rentals without compromising on cleanliness or service quality. Our transparent pricing structure means no hidden fees or surprise charges.</p>
+      <p>Standard porta potties start as low as $100-$150 per month, making them perfect for budget-conscious construction projects and extended events. We also offer attractive discounts for multiple unit rentals and long-term contracts. Whether you need one unit for a weekend or fifty units for a six-month construction project, we'll work with you to create a rental package that fits your budget and exceeds your expectations.</p>
+
+      <div class="pricing-features" style="margin-top: 2rem;">
+        <div class="grid grid-3">
+          <div class="card">
+            <h4>Competitive Rates</h4>
+            <p>Best prices in Bartlett with no hidden fees</p>
+          </div>
+          <div class="card">
+            <h4>Flexible Terms</h4>
+            <p>Daily, weekly, monthly, or custom rental periods</p>
+          </div>
+          <div class="card">
+            <h4>Volume Discounts</h4>
+            <p>Save more when renting multiple units</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Portable Toilet Rental Bartlett TN</h2>
+      <p>As a locally-owned and operated business, we understand the unique needs of Bartlett residents and businesses. From the residential neighborhoods around Wolfchase Galleria to the industrial areas along Stage Road, we've provided reliable portable toilet solutions throughout every corner of our community.</p>
+      <p>Our Bartlett customers trust us for construction site sanitation at new housing developments, portable restrooms for school sporting events and fundraisers, wedding and party facilities at venues like The Columns at Grand Avenue, festival and fair services during events like the Bartlett Festival, and emergency sanitation during power outages or plumbing failures.</p>
+
+      <div style="margin-top: 2rem;">
+        <img src="https://ik.imagekit.io/e5qb76enw/Lancaster-ca-porta-potty.jpeg" alt="Porta potty rental services in Bartlett Tennessee" loading="lazy" style="border-radius: 0.75rem; width: 100%;" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-banner">
+    <div class="container text-center">
+      <h2>Bartlett's #1 Porta Potty Rental Company</h2>
+      <p>Join hundreds of satisfied customers who trust Bryan Rental Works for their portable sanitation needs. We combine years of experience with genuine commitment to customer service.</p>
+      <a href="/contact" class="btn btn-primary">Request a Quote</a>
+      <a href="tel:+19012566338" class="btn btn-secondary" style="margin-left: 1rem;">Call (901) 256-6338</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Different Types of Porta Potties Available in Bartlett, TN</h2>
+      <p>We maintain an extensive inventory of portable toilets to meet every need and budget. Each type is designed for specific applications and comes with regular service to ensure cleanliness throughout your rental period.</p>
+
+      <div class="porta-potty-types">
+        <div class="type-card">
+          <img src="https://ik.imagekit.io/e5qb76enw/lancaster-standard-porta-potty.png" alt="Standard porta potty rental in Bartlett" loading="lazy" width="600" height="400" />
+          <h3><a href="/services/standard-porta-potty">Standard Porta Potty</a></h3>
+          <p>Our most economical option, the standard porta potty is perfect for construction sites, outdoor work areas, and budget-conscious events. Features include:</p>
+          <ul>
+            <li>Sturdy molded polyethylene construction</li>
+            <li>Translucent roof for natural lighting</li>
+            <li>Vented design for air circulation</li>
+            <li>Non-slip floor surface</li>
+            <li>Toilet paper dispenser</li>
+            <li>Occupancy indicator lock</li>
+          </ul>
+          <p><strong>Best for:</strong> Construction sites, job sites, long-term outdoor projects, parking lot facilities</p>
+        </div>
+
+        <div class="type-card">
+          <img src="https://ik.imagekit.io/e5qb76enw/lancaster-deluxe-porta-potty.png" alt="Deluxe porta potty with handwashing station" loading="lazy" width="600" height="400" />
+          <h3><a href="/services/deluxe-porta-potty">Deluxe Porta Potty</a></h3>
+          <p>Step up to enhanced comfort with our deluxe units featuring integrated handwashing stations. These units provide:</p>
+          <ul>
+            <li>Built-in sink with foot pump</li>
+            <li>Soap dispenser</li>
+            <li>Paper towel holder</li>
+            <li>Mirror for convenience</li>
+            <li>Interior shelf</li>
+            <li>Enhanced ventilation system</li>
+          </ul>
+          <p><strong>Best for:</strong> Outdoor events, festivals, weddings, corporate gatherings, upscale construction sites</p>
+        </div>
+
+        <div class="type-card">
+          <img src="https://ik.imagekit.io/e5qb76enw/lancaster-ada-porta-potty.png" alt="ADA accessible porta potty rental" loading="lazy" width="600" height="400" />
+          <h3><a href="/services/ada-accessible-porta-potty">ADA Accessible Porta Potty</a></h3>
+          <p>Ensure compliance and inclusivity with our ADA-compliant wheelchair accessible units. Features include:</p>
+          <ul>
+            <li>Spacious interior (approximately 60" x 60")</li>
+            <li>Wheelchair-accessible ramp</li>
+            <li>Interior grab bars for support</li>
+            <li>Lower sink and dispensers</li>
+            <li>Wide door opening (minimum 32")</li>
+            <li>Flat, non-slip floor surface</li>
+          </ul>
+          <p><strong>Best for:</strong> Public events, construction sites, parks, any venue requiring ADA compliance</p>
+        </div>
+
+        <div class="type-card">
+          <img src="https://ik.imagekit.io/e5qb76enw/lancaster-luxury-trailer.png" alt="Luxury restroom trailer rental for upscale events" loading="lazy" width="600" height="400" />
+          <h3><a href="/services/restroom-trailer-rental">Restroom Trailer Rental</a></h3>
+          <p>Provide your guests with a premium restroom experience that rivals indoor facilities. Our climate-controlled luxury trailers include:</p>
+          <ul>
+            <li>Multiple private stalls</li>
+            <li>Flushing porcelain toilets</li>
+            <li>Running water sinks with mirrors</li>
+            <li>Climate control (heating and A/C)</li>
+            <li>Interior lighting</li>
+            <li>Premium finishes and decor</li>
+          </ul>
+          <p><strong>Best for:</strong> Weddings, corporate events, VIP areas, film productions, high-end parties</p>
+        </div>
+
+        <div class="type-card">
+          <img src="https://ik.imagekit.io/e5qb76enw/lancaster-portable-toilets.png" alt="Complete portable sanitation services" loading="lazy" width="600" height="400" />
+          <h3><a href="/services/portable-sanitation-services">Complete Portable Sanitation Services</a></h3>
+          <p>Beyond individual units, we offer comprehensive sanitation solutions including:</p>
+          <ul>
+            <li>Handwashing stations (standalone or attached)</li>
+            <li>Holding tanks for extended events</li>
+            <li>Regular servicing and maintenance</li>
+            <li>Emergency pumping services</li>
+            <li>Sanitization and deodorizing</li>
+            <li>Waste disposal and environmental compliance</li>
+          </ul>
+          <p><strong>Best for:</strong> Large events, festivals, construction projects, any situation requiring full sanitation support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Benefits of Choosing Bryan Rental Works</h2>
+      <div class="grid grid-2">
+        <div class="benefit-card">
+          <h3>Unmatched Reliability</h3>
+          <p>When you schedule a delivery with us, you can count on it. We pride ourselves on punctual deliveries, consistent service schedules, and responsive customer support. Our dispatchers coordinate closely with your project timeline to ensure seamless service.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Spotless Cleanliness</h3>
+          <p>We set the standard for porta potty cleanliness in Bartlett. Every unit is thoroughly cleaned, sanitized with hospital-grade disinfectants, and inspected before delivery. Regular maintenance visits keep facilities fresh throughout your rental period.</p>
+          <img src="https://ik.imagekit.io/e5qb76enw/weekly-porta-potty-cleanings.png" alt="Professional porta potty cleaning services" loading="lazy" style="margin-top: 1rem; border-radius: 0.5rem; width: 100%;" width="400" height="300" />
+        </div>
+        <div class="benefit-card">
+          <h3>24/7 Availability</h3>
+          <p>Emergencies don't follow business hours, and neither do we. Our team is available around the clock to handle urgent rental needs, schedule deliveries, answer questions, and dispatch service technicians when needed.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Local Expertise</h3>
+          <p>As a Bartlett-based company, we understand local regulations, permit requirements, and site conditions. We navigate HOA rules, city ordinances, and property restrictions to ensure your rental proceeds smoothly.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Flexible Service Plans</h3>
+          <p>Your needs are unique, and our service plans reflect that. Choose from weekly, bi-weekly, or custom service schedules. Need to add units mid-project? Want to upgrade to deluxe? We adjust quickly to accommodate changing requirements.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Environmental Responsibility</h3>
+          <p>We're committed to eco-friendly practices. All waste is disposed of properly at licensed treatment facilities. We use biodegradable chemicals whenever possible and maintain our fleet for fuel efficiency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>
+            <h3>Get a Quote</h3>
+            <p>Call us at (901) 256-6338 or fill out our online form. Tell us about your project, event date, location, number of guests or workers, and rental duration. We'll recommend the best units and provide transparent pricing.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>
+            <h3>Schedule Delivery</h3>
+            <p>Choose a delivery date and time that works for your schedule. We offer flexible delivery windows and same-day service when available. Our team will coordinate exact placement details to ensure units are positioned optimally.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>
+            <h3>We Deliver & Setup</h3>
+            <p>Our experienced crew arrives promptly with clean, fully-stocked units. We handle all aspects of delivery and placement, ensuring units are level, stable, and accessible. Quick and professional service means minimal disruption to your site.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>
+            <h3>Regular Service</h3>
+            <p>Throughout your rental period, we provide scheduled maintenance visits. Our service includes waste removal, thorough cleaning, restocking supplies (toilet paper, hand sanitizer), and addressing any issues. You can also request additional services anytime.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div>
+            <h3>Pickup</h3>
+            <p>When your rental period ends, simply contact us to schedule pickup. We handle all removal and cleanup, leaving your site exactly as we found it. No hassle, no mess, no worries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top: 2rem;">
+        <img src="https://ik.imagekit.io/e5qb76enw/porta-potty-quote-icon.png" alt="Get a porta potty rental quote" loading="lazy" style="max-width: 200px; margin: 0 auto;" width="200" height="200" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Why Choose Us</h2>
+      <p>Bryan Rental Works has earned the trust of Bartlett residents, contractors, event planners, and businesses through consistent delivery of exceptional service. Here's what sets us apart:</p>
+
+      <div class="grid grid-3" style="margin-top: 2rem;">
+        <div class="card">
+          <h4>Experienced Team</h4>
+          <p>Our staff brings years of industry experience and genuine commitment to customer satisfaction. We understand the nuances of portable sanitation and apply that knowledge to every rental.</p>
+        </div>
+        <div class="card">
+          <h4>Well-Maintained Fleet</h4>
+          <p>We invest continuously in our equipment. Our fleet includes the latest models with modern features, and every unit undergoes regular inspection and maintenance.</p>
+        </div>
+        <div class="card">
+          <h4>Responsive Communication</h4>
+          <p>Questions? Concerns? Need to adjust your service? We're here to help. Our customer service team responds quickly to calls and emails, ensuring you're never left waiting.</p>
+        </div>
+        <div class="card">
+          <h4>Fair Pricing</h4>
+          <p>We believe in transparent, competitive pricing. You'll know exactly what you're paying for, with no surprise fees or charges. We're happy to work within your budget constraints.</p>
+        </div>
+        <div class="card">
+          <h4>Proper Licensing & Insurance</h4>
+          <p>We're fully licensed and insured, giving you peace of mind. We comply with all local, state, and federal regulations governing portable sanitation services.</p>
+        </div>
+        <div class="card">
+          <h4>Community Focused</h4>
+          <p>As your neighbors, we're invested in Bartlett's success. We support local events, sponsor community initiatives, and treat every customer with the respect they deserve.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <img src="https://ik.imagekit.io/e5qb76enw/porta-potty-rental-team.png" alt="Professional porta potty rental team" loading="lazy" style="border-radius: 0.75rem; width: 100%;" width="800" height="500" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What is a Porta Potty?</h2>
+      <p>A porta potty (also called a portable toilet, porta john, or port-a-potty) is a self-contained, movable restroom facility designed for temporary use in outdoor or remote locations. These units provide essential sanitation services where traditional plumbing isn't available or practical.</p>
+      <p>Modern porta potties are constructed from durable, weather-resistant polyethylene plastic. They typically include a toilet seat positioned over a holding tank that contains deodorizing chemicals to control odors and break down waste. Most units feature ventilation systems, translucent roofs for natural light, toilet paper dispensers, and locking doors for privacy.</p>
+
+      <div style="margin-top: 2rem; text-align: center;">
+        <img src="https://ik.imagekit.io/e5qb76enw/what-is-a-porta-potty-lancaster.jpg" alt="What is a porta potty - portable toilet explanation" loading="lazy" style="border-radius: 0.75rem; max-width: 700px; margin: 0 auto; width: 100%;" width="700" height="450" />
+      </div>
+
+      <h3 style="margin-top: 2rem;">Common Use Cases</h3>
+      <p>Porta potties serve essential roles across numerous applications:</p>
+
+      <div class="use-cases">
+        <div class="use-case">
+          <h4>Construction Sites</h4>
+          <img src="https://ik.imagekit.io/e5qb76enw/Construction%20site%20porta%20potty%20rental.jpg" alt="Construction site porta potty rental" loading="lazy" width="600" height="400" />
+          <p>OSHA regulations require adequate restroom facilities for construction workers. Porta potties provide compliant, convenient sanitation for job sites of all sizes, from residential remodels to large commercial developments. Long-term rentals with regular service keep workers productive and satisfied.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Outdoor Events & Festivals</h4>
+          <img src="https://ik.imagekit.io/e5qb76enw/Festival%20porta%20potty%20rental.png" alt="Festival porta potty rental services" loading="lazy" width="600" height="400" />
+          <p>Any outdoor gathering with attendees needs restroom facilities. From intimate backyard parties to massive music festivals drawing thousands, porta potties ensure guests have access to clean, convenient restrooms. Planning guidelines typically suggest one unit per 50-75 guests for events under 4 hours.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Weddings & Special Events</h4>
+          <img src="https://ik.imagekit.io/e5qb76enw/Event%20porta%20potty%20rental.png" alt="Wedding and event porta potty rental" loading="lazy" width="600" height="400" />
+          <p>Outdoor weddings at farms, vineyards, or private properties require elegant restroom solutions. Luxury restroom trailers provide guests with upscale facilities featuring flushing toilets, running water, climate control, and attractive interiors that complement your event aesthetic.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Concerts & Sporting Events</h4>
+          <img src="https://ik.imagekit.io/e5qb76enw/Concert%20porta%20potty%20rental.png" alt="Concert porta potty rental" loading="lazy" width="600" height="400" />
+          <p>Large crowds require substantial restroom capacity. Whether it's a local high school football game or a major concert venue, strategically positioned porta potties with regular maintenance ensure attendees can focus on enjoying the event rather than searching for facilities.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Parks & Recreation Areas</h4>
+          <p>Municipal parks, hiking trails, campgrounds, and recreational areas benefit from permanent or seasonal porta potty installations. These units provide essential sanitation in locations where traditional plumbing would be prohibitively expensive or environmentally impactful.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Emergency Situations</h4>
+          <p>Natural disasters, power outages, plumbing failures, and other emergencies often compromise traditional restroom facilities. Portable toilets provide critical sanitation services during recovery efforts, ensuring public health and dignity are maintained.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Residential Projects</h4>
+          <img src="https://ik.imagekit.io/e5qb76enw/Family%20Reunion%20porta%20potty%20rental.jpg" alt="Residential porta potty rental" loading="lazy" width="600" height="400" />
+          <p>Home renovations, especially those involving bathroom work, leave families without functional toilets. Short-term porta potty rentals provide convenient relief during the construction period. They're also popular for large backyard parties and family reunions.</p>
+        </div>
+
+        <div class="use-case">
+          <h4>Film & TV Productions</h4>
+          <img src="https://ik.imagekit.io/e5qb76enw/Party%20porta%20potty%20rental.jpg" alt="Film production porta potty rental" loading="lazy" width="600" height="400" />
+          <p>On-location filming requires cast and crew facilities. Production companies rely on portable restrooms and luxury trailers to keep their teams comfortable during long shooting days, often renting multiple units for different areas and purposes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>About Bartlett, Tennessee</h2>
+      <p>Bartlett is a thriving city in Shelby County, Tennessee, located just northeast of Memphis. With a population of approximately 60,000 residents, Bartlett combines suburban comfort with urban convenience, making it one of the most desirable communities in the greater Memphis area.</p>
+
+      <h3>City Character & Neighborhoods</h3>
+      <p>Bartlett is known for its excellent schools, low crime rates, family-friendly atmosphere, and abundance of parks and recreational facilities. The city successfully balances residential neighborhoods with commercial development, creating a vibrant community where families thrive and businesses flourish.</p>
+      <p>Notable neighborhoods include:</p>
+      <ul>
+        <li><strong>Wolfchase area</strong> - Home to the Wolfchase Galleria and numerous retail, dining, and entertainment options</li>
+        <li><strong>Davies Plantation</strong> - Historic area featuring the preserved Davies Manor Plantation</li>
+        <li><strong>Bartlett Station</strong> - Newer development with modern amenities and shopping centers</li>
+        <li><strong>Ellendale</strong> - Quiet residential community with tree-lined streets</li>
+        <li><strong>Stage Road corridor</strong> - Mix of residential and light industrial areas</li>
+      </ul>
+
+      <h3>ZIP Codes</h3>
+      <p>Bartlett is served by several ZIP codes: 38002, 38133, 38134, and 38135, with 38135 being the primary code for much of the city.</p>
+
+      <h3>Local Landmarks & Attractions</h3>
+      <ul>
+        <li><strong>Wolfchase Galleria</strong> - Premier shopping destination with over 100 stores</li>
+        <li><strong>Davies Manor Plantation</strong> - Historic log home dating to 1807</li>
+        <li><strong>Bartlett Performing Arts & Conference Center (BPACC)</strong> - Hosts concerts, theater, and community events</li>
+        <li><strong>W.J. Freeman Park</strong> - 65 acres of recreation space with sports fields and playgrounds</li>
+        <li><strong>Bartlett Recreation Center</strong> - Modern facility with pools, fitness center, and activities</li>
+        <li><strong>Bartlett Station Municipal Center</strong> - City hall and civic gathering place</li>
+      </ul>
+
+      <h3>Economy & Development</h3>
+      <p>Bartlett features a diverse economy with retail, healthcare, manufacturing, and professional services sectors. The city's strategic location near major highways (I-40, Highway 64, Stage Road) makes it attractive for businesses and logistics operations. Ongoing development projects continue to enhance the city's infrastructure and amenities.</p>
+
+      <p><strong>We're proud to serve this wonderful community with reliable porta potty rental services for all your construction projects, special events, and outdoor activities throughout Bartlett.</strong></p>
+
+      <div style="margin-top: 2rem;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d104644.0!2d-89.8740!3d35.2045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x887f9d3e3c3c3c3d%3A0x3c3c3c3c3c3c3c3c!2sBartlett%2C%20TN!5e0!3m2!1sen!2sus!4v1234567890" width="100%" height="400" style="border:0; border-radius: 0.75rem;" allowfullscreen="" loading="lazy" title="Bartlett TN map"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Bartlett Porta Potty Service Areas</h2>
+      <p>While we're based in Bartlett, our service area extends throughout Shelby County, DeSoto County, and the greater Memphis metropolitan area. We provide the same high-quality porta potty rentals and reliable service to all surrounding communities.</p>
+
+      <div class="service-areas-grid">
+        {serviceAreas.map(area => (
+          <a href={`/service-areas/${area.slug}`} class="area-link">
+            {area.name}
+          </a>
+        ))}
+      </div>
+
+      <p style="margin-top: 2rem;">Don't see your city listed? Give us a call! We regularly service locations throughout Tennessee and northern Mississippi. Our fleet and team allow us to accommodate projects and events across a wide geographic area.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {faqs.map(faq => (
+          <div class="faq-item">
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="container text-center">
+      <h2>Ready to Rent a Porta Potty in Bartlett?</h2>
+      <p>Get your free quote today! Our friendly team is standing by to answer questions, provide recommendations, and schedule your delivery. We make porta potty rentals simple and stress-free.</p>
+      <div class="cta-buttons">
+        <a href="tel:+19012566338" class="btn btn-primary">Call (901) 256-6338</a>
+        <a href="/contact" class="btn btn-secondary">Request Free Quote</a>
+      </div>
+      <p style="margin-top: 2rem; font-size: 1.125rem;"><strong>Bryan Rental Works - Your Trusted Bartlett Porta Potty Rental Partner</strong></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+    padding: 4rem 0;
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    color: white;
+    font-size: 2.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+  }
+
+  .trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-banner {
+    background: var(--accent);
+    color: white;
+    padding: 3rem 0;
+  }
+
+  .cta-banner h2 {
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .cta-banner p {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card {
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .service-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .card-link {
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+
+  .porta-potty-types .type-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .type-card img {
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .type-card h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .type-card h3 a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  .type-card ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .type-card li {
+    margin-bottom: 0.5rem;
+  }
+
+  .benefit-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+  }
+
+  .benefit-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .step-number {
+    background: var(--primary);
+    color: white;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step h3 {
+    margin-top: 0;
+  }
+
+  .use-cases {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .use-case {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+  }
+
+  .use-case h4 {
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .use-case img {
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .service-areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .area-link {
+    background: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    border: 1px solid var(--border);
+  }
+
+  .area-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    color: var(--primary);
+  }
+
+  .faq-list {
+    max-width: 900px;
+    margin: 2rem auto 0;
+  }
+
+  .faq-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .faq-item h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .cta-final {
+    background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+    color: white;
+  }
+
+  .cta-final h2 {
+    color: white;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+    .trust-badges {
+      gap: 1rem;
+      font-size: 0.875rem;
+    }
+    .step {
+      flex-direction: column;
+    }
+  }
+</style>
